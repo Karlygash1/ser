@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Киіз үй және Гук заңы</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#fdf6e9;color:#2b2118;font:20px/1.45 system-ui,sans-serif}
+  main{max-width:1280px;margin:0 auto;padding:16px}
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+  h1{font-size:clamp(24px,3vw,36px);margin:0;color:#9a3412}
+  #score{font-weight:700;background:#9a3412;color:#fff;border-radius:99px;padding:6px 18px}
+  .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;margin-top:14px;align-items:start}
+  .card{background:#fff;border:2px solid #ead9bd;border-radius:16px;padding:18px}
+  svg{display:block;width:100%;height:auto;max-height:52vh}
+  .story{margin:10px 0 0;font-size:18px}
+  #step{margin:0;color:#9a3412;font-weight:700}
+  #q{font-size:clamp(20px,2vw,27px);font-weight:700;margin:8px 0 16px}
+  [hidden]{display:none!important}
+  button{font:inherit;font-weight:700;border-radius:12px;cursor:pointer}
+  #opts{display:grid;gap:10px}
+  #opts button{text-align:left;padding:12px 16px;background:#fff7ed;border:2px solid #d6a76b;color:inherit}
+  button:disabled{cursor:default}
+  #opts button.ok{background:#dcfce7;border-color:#15803d}
+  #opts button.no{background:#fee2e2;border-color:#b91c1c}
+  #solve{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  input{font:inherit;width:180px;padding:12px;border:2px solid #d6a76b;border-radius:12px}
+  input.ok{background:#dcfce7;border-color:#15803d}
+  input.no{background:#fee2e2;border-color:#b91c1c}
+  .main{background:#9a3412;color:#fff;border:0;padding:13px 26px}
+  .main:disabled{opacity:.5}
+  #msg{font-weight:700;margin:14px 0 4px}
+  #why{margin:0 0 12px}
+  @media(max-width:800px){.wrap{grid-template-columns:1fr}}
+  #toggle{margin-left:auto;background:#fff;color:#9a3412;border:2px solid #9a3412;border-radius:99px;padding:4px 16px;font-size:17px}
+  #info h2{font-size:clamp(20px,2.2vw,28px);margin:14px 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px;margin-bottom:14px}
+  article.card{padding:12px 16px;font-size:18px}
+  article h3{margin:0;color:#9a3412;font-size:22px}
+  article p{margin:6px 0 0}
+  .def{background:#fef3c7;border-radius:8px;padding:6px 10px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Киіз үй және Гук заңы</h1>
+  <button id="toggle" type="button" hidden>Мәліметті көру</button>
+  <span id="score" aria-live="polite"></span>
+</header>
+<section id="info">
+  <h2>Киіз үйдегі физика: қай бөлік қандай деформацияға ұшырайды?</h2>
+  <div class="grid">
+    <article class="card"><h3>Кереге</h3><p>Талдан жасалады. Ағашын қыздырып, тезге салып иеді де, таспамен көктейді.</p><p class="def">Жасау кезінде: иілу (пластикалық). Үй тігулі тұрғанда: жоғарыдан түскен салмақтан сығылу.</p></article>
+    <article class="card"><h3>Уық</h3><p>Талды морға (қызуы бар көңге) көміп жібітеді, содан кейін тезге салып, бір ұшын иеді.</p><p class="def">Жасау кезінде: иілу (пластикалық). Жел мен киіз салмағынан: иілу және сығылу.</p></article>
+    <article class="card"><h3>Шаңырақ</h3><p>Қайың сияқты берік ағашты иіп, бөліктерін қиюластырып жасайды.</p><p class="def">Жасау кезінде: иілу (пластикалық). Уықтар тіреп тұрғанда: сығылу.</p></article>
+    <article class="card"><h3>Киіз</h3><p>Жүнді сабап, ыстық су сеуіп, орап басады.</p><p class="def">Басу кезінде: сығылу. Жүн талшықтары ұйысып, жаңа пішін сақталады.</p></article>
+    <article class="card"><h3>Таспа (көк)</h3><p>Түйе терісінен тілінген таспаны дымқыл күйінде өткізеді. Кепкенде ол тартылып, ағаштарды бекітеді.</p><p class="def">Созылу: тартылған таспа қосылысты қысып ұстайды.</p></article>
+    <article class="card"><h3>Арқан мен бау</h3><p>Жүн мен қылдан есіп жасайды. Желбау мен белдеу үйді берік ұстайды.</p><p class="def">Есу кезінде: бұралу. Тартылып тұрғанда: созылу.</p></article>
+  </div>
+  <button class="main" id="go" type="button">Тапсырмаға өту</button>
+</section>
+<div class="wrap" hidden>
+  <div class="card">
+    <svg viewBox="0 0 520 400" role="img" aria-label="Шаңырағынан желбау арқылы тас ілінген киіз үй">
+      <rect y="340" width="520" height="60" fill="#a7c957"/>
+      <!-- roof -->
+      <path d="M60 200C100 150 150 95 220 70H300C370 95 420 150 460 200Z" fill="#f4ead5" stroke="#7c5a36" stroke-width="4"/>
+      <path d="M232 74L100 192M245 74L170 196M275 74L350 196M288 74L420 192" stroke="#c9b28c" stroke-width="3" fill="none"/>
+      <!-- shanyrak -->
+      <ellipse cx="260" cy="68" rx="46" ry="17" fill="#8b4513" stroke="#5c2e0b" stroke-width="4"/>
+      <path d="M222 68H298M260 53V83M232 58L288 78M288 58L232 78" stroke="#f4d19b" stroke-width="3"/>
+      <!-- walls -->
+      <path d="M60 200H460V345Q260 365 60 345Z" fill="#efe0c0" stroke="#7c5a36" stroke-width="4"/>
+      <path d="M70 330L130 230M70 270L95 230M95 345L165 230M135 348L180 272M75 230L140 345M115 230L180 340M160 230L185 272M340 272L385 348M340 340L405 230M355 230L425 345M390 230L450 330M425 230L450 272" stroke="#b8946a" stroke-width="3" fill="none"/>
+      <!-- ornament band -->
+      <rect x="60" y="196" width="400" height="30" fill="#b91c1c"/>
+      <path d="M70 211l15-10 15 10-15 10zM120 211l15-10 15 10-15 10zM170 211l15-10 15 10-15 10zM220 211l15-10 15 10-15 10zM270 211l15-10 15 10-15 10zM320 211l15-10 15 10-15 10zM370 211l15-10 15 10-15 10zM420 211l15-10 15 10-15 10z" fill="#fbbf24"/>
+      <!-- open door -->
+      <rect x="195" y="232" width="130" height="122" fill="#3b2412" stroke="#9a3412" stroke-width="9"/>
+      <!-- rope and stone -->
+      <path d="M260 83V232" stroke="#6b3f17" stroke-width="3" stroke-dasharray="8 7"/>
+      <path d="M260 232V290" stroke="#fcd34d" stroke-width="5"/>
+      <path d="M260 288l-22 16-4 22 18 14h24l16-16-7-22z" fill="#9ca3af" stroke="#e5e7eb" stroke-width="3"/>
+      <!-- labels -->
+      <g font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#2b2118">
+        <text x="350" y="40">шаңырақ</text>
+        <path d="M345 38L300 60" stroke="#2b2118" stroke-width="2"/>
+        <text x="20" y="80">желбау</text>
+        <path d="M98 78L255 122" stroke="#2b2118" stroke-width="2"/>
+        <text x="365" y="390">жүк (тас)</text>
+        <path d="M360 378L285 328" stroke="#2b2118" stroke-width="2"/>
+      </g>
+    </svg>
+    <p class="story">Қатты жел тұрғанда киіз үйді орнықты ету үшін шаңырақтан <b>желбау</b> тартып, оған ауыр жүк іліп қоюға болады. Есептерде арқанның деформациясы серпімді деп алынады, сандар оқу мақсатында берілген.</p>
+  </div>
+
+  <div class="card">
+    <p id="step"></p>
+    <p id="q"></p>
+    <div id="opts"></div>
+    <form id="solve" novalidate>
+      <label for="ans">Жауабы:</label>
+      <input id="ans" inputmode="decimal" autocomplete="off">
+      <span id="unit"></span>
+      <button class="main" id="check">Тексеру</button>
+    </form>
+    <p id="msg" aria-live="polite"></p>
+    <p id="why"></p>
+    <button class="main" id="next" type="button" hidden></button>
+  </div>
+</div>
+</main>
+<script>
+const STEPS = [
+  { type: 'Сұрақ', q: 'Желбауға тас ілгенде арқан сәл ұзарды. Тасты алғанда арқан бастапқы ұзындығына қайтып келді. Бұл қандай деформация?',
+    options: ['Пластикалық деформация', 'Серпімді деформация', 'Бұралу деформациясы', 'Ығысу деформациясы'], right: 1,
+    why: 'Күш әсері тоқтағанда дене бастапқы пішініне қайтса, деформация серпімді болады.' },
+  { type: 'Сұрақ', q: 'Асхат желбауға ілінген жүктің салмағын 2 есе арттырды. Деформация серпімді болып қалса, арқанның ұзаруы қалай өзгереді?',
+    options: ['2 есе кемиді', 'Өзгермейді', '4 есе артады', '2 есе артады'], right: 3,
+    why: 'Гук заңы бойынша F = k·Δl: ұзару әсер етуші күшке тура пропорционал.' },
+  { type: 'Есеп', q: 'Желбаудың қатаңдығы 2000 Н/м. Жүк ілінгенде ол 3 см-ге ұзарды. Арқанда пайда болған серпімділік күшін табыңдар.',
+    answer: 60, unit: 'Н', why: 'Δl = 3 см = 0,03 м. F = k·Δl = 2000 · 0,03 = 60 Н.' },
+  { type: 'Есеп', q: 'Әжесі басқа желбауға массасы 12 кг тас ілді. Арқан 4 см-ге ұзарды. Арқанның қатаңдығын табыңдар (g = 10 Н/кг).',
+    answer: 3000, unit: 'Н/м', why: 'F = m·g = 12 · 10 = 120 Н. Δl = 0,04 м. k = F / Δl = 120 / 0,04 = 3000 Н/м.' }
+];
+const $ = id => document.getElementById(id);
+let i = 0, score = 0;
+
+function showScore() { $('score').textContent = `Балл: ${score} / ${STEPS.length}`; }
+function show() {
+  const s = STEPS[i], choice = !!s.options;
+  $('step').textContent = `${i + 1}-қадам / ${STEPS.length} · ${s.type} · 1 балл`;
+  $('q').textContent = s.q;
+  $('opts').replaceChildren();
+  $('opts').hidden = !choice; $('solve').hidden = choice;
+  $('msg').textContent = $('why').textContent = '';
+  $('next').hidden = true;
+  if (choice) {
+    s.options.forEach((text, n) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = `${'ABCD'[n]}) ${text}`;
+      b.onclick = () => {
+        [...$('opts').children].forEach((x, k) => { x.disabled = true; if (k === s.right) x.className = 'ok'; });
+        if (n !== s.right) b.className = 'no';
+        finishStep(n === s.right);
+      };
+      $('opts').append(b);
+    });
+  } else {
+    $('ans').value = ''; $('ans').className = ''; $('ans').disabled = $('check').disabled = false;
+    $('unit').textContent = s.unit;
+  }
+  showScore();
+}
+function finishStep(good) {
+  if (good) score++;
+  showScore();
+  $('msg').textContent = good ? '✓ Дұрыс! +1 балл' : '✗ Қате. 0 балл';
+  $('why').textContent = STEPS[i].why;
+  $('next').textContent = i === STEPS.length - 1 ? 'Нәтижені көру' : 'Келесі қадам';
+  $('next').hidden = false;
+}
+$('solve').onsubmit = e => {
+  e.preventDefault();
+  if ($('check').disabled) return;
+  const raw = $('ans').value.replace(/\s/g, '').replace(',', '.');
+  if (raw === '' || !Number.isFinite(Number(raw))) { $('msg').textContent = 'Жауапты санмен жазыңдар.'; return; }
+  const good = Number(raw) === STEPS[i].answer;
+  $('ans').disabled = $('check').disabled = true;
+  $('ans').className = good ? 'ok' : 'no';
+  finishStep(good);
+};
+$('next').onclick = () => {
+  if (i < STEPS.length - 1) { i++; show(); return; }
+  if (i === STEPS.length - 1) {
+    i++;
+    $('step').textContent = 'Қорытынды';
+    $('q').textContent = `Жинаған балл: ${score} / ${STEPS.length}`;
+    $('opts').hidden = $('solve').hidden = true;
+    $('msg').textContent = score === STEPS.length ? 'Тамаша!' : score >= 2 ? 'Жақсы!' : 'Тағы байқап көр!';
+    $('why').textContent = '';
+    $('next').textContent = 'Қайта бастау';
+    return;
+  }
+  i = score = 0; show();
+};
+show();
+function view(info) {
+  $('info').hidden = !info;
+  document.querySelector('.wrap').hidden = info;
+  $('toggle').textContent = info ? 'Тапсырмаға оралу' : 'Мәліметті көру';
+  $('toggle').hidden = false;
+  scrollTo(0, 0);
+}
+$('go').onclick = () => view(false);
+$('toggle').onclick = () => view($('info').hidden);
+</script>
+</body>
+</html>
